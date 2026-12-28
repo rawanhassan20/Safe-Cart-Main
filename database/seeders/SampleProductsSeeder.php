@@ -42,21 +42,21 @@ class SampleProductsSeeder extends Seeder
                 'description' => 'Gentle facial cleanser with hyaluronic acid and ceramides. Sample demo listing for Safe Cart marketplace testing.',
                 'price' => 350.00,
                 'condition' => 'new',
-                'image' => null,
+                'image' => 'products/cerave-hydrating-cleanser-sample.webp',
             ],
             [
                 'title' => "L'Oréal Paris Revitalift Moisturizer (Sample)",
                 'description' => 'Daily anti-aging moisturizer with hyaluronic acid. Sample demo listing for Safe Cart marketplace testing.',
                 'price' => 420.00,
                 'condition' => 'new',
-                'image' => null,
+                'image' => 'products/loreal-revitalift-moisturizer-sample.webp',
             ],
             [
                 'title' => 'Maybelline Fit Me Matte Foundation (Sample)',
                 'description' => 'Lightweight liquid foundation for a natural matte finish. Sample demo listing for Safe Cart marketplace testing.',
                 'price' => 280.00,
                 'condition' => 'new',
-                'image' => null,
+                'image' => 'products/maybelline-fit-me-matte-foundation-sample.avif',
             ],
         ];
 

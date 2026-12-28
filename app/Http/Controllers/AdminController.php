@@ -22,7 +22,7 @@ class AdminController extends Controller
 {
     public function dashboard()
     {
-        $deliveryAccounts = User::where('role', 'delivery')
+        $deliveryAccounts = User::where('role', 'delivery') 
             ->withCount('assignedDeliveries')
             ->latest()
             ->take(6)
@@ -70,7 +70,6 @@ class AdminController extends Controller
         }
         $transactions = $query->paginate(15)->withQueryString();
         $deliveryUsers = User::where('role', 'delivery')->where('is_active', true)->orderBy('name')->get();
-
         return view('admin.transactions', compact('transactions', 'deliveryUsers'));
     }
 

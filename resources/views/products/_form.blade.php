@@ -21,6 +21,18 @@
         </select>
     </div>
 </div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label class="form-label" for="category">Category</label>
+        <input id="category" type="text" name="category" class="form-control"
+               value="{{ old('category', $product->category ?? '') }}">
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label" for="quantity">Quantity</label>
+        <input id="quantity" type="number" min="0" step="1" name="quantity" class="form-control"
+               value="{{ old('quantity', $product->quantity ?? '') }}">
+    </div>
+</div>
 <div class="mb-3">
     <label class="form-label" for="image">Image (optional, JPG/PNG/WebP, max 2 MB)</label>
     <input id="image" type="file" name="image" class="form-control" accept="image/*">

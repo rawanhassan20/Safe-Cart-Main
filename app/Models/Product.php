@@ -8,10 +8,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
-    protected $fillable = ['seller_id', 'title', 'description', 'price', 'condition', 'image', 'is_sample'];
+    protected $fillable = ['seller_id', 'title', 'description', 'price', 'condition', 'category', 'quantity', 'image', 'is_sample'];
 
     protected $casts = [
         'is_sample' => 'boolean',
+        'quantity' => 'integer',
     ];
 
     // Seller-owned products exclude platform catalog / sample listings.

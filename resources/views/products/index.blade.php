@@ -62,6 +62,12 @@
                     <h2 class="scb-product-name">{{ $product->title }}</h2>
                     <p class="scb-product-desc">{{ Str::limit($product->description, 95) }}</p>
                     <div class="scb-product-price">EGP {{ number_format($product->price, 2) }}</div>
+                    @if ($product->category)
+                        <p class="scb-product-desc">{{ $product->category }}</p>
+                    @endif
+                    @if (!is_null($product->quantity))
+                        <p class="scb-product-desc">Quantity: {{ $product->quantity }}</p>
+                    @endif
                     <div class="scb-product-actions">
                         <a class="scb-edit-btn" href="{{ route('products.edit', $product) }}">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>

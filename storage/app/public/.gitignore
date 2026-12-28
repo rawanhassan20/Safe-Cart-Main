@@ -1,2 +1,7 @@
 *
 !.gitignore
+!products/
+products/*
+!products/cerave-hydrating-cleanser-sample.webp
+!products/loreal-revitalift-moisturizer-sample.webp
+!products/maybelline-fit-me-matte-foundation-sample.avif

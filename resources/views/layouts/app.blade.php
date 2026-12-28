@@ -51,6 +51,7 @@
             ],
             'seller' => [
                 ['label' => 'Dashboard', 'route' => 'seller.dashboard', 'active' => 'seller.dashboard', 'icon' => 'dashboard'],
+                ['label' => 'My Products', 'route' => 'products.index', 'active' => 'products.*', 'icon' => 'products'],
                 ['label' => 'Transactions', 'route' => 'transactions.index', 'active' => 'transactions.*', 'icon' => 'transactions'],
                 ['label' => 'Disputes', 'route' => 'disputes.index', 'active' => 'disputes.*', 'icon' => 'disputes'],
                 ['label' => 'Seller Verification', 'route' => 'seller.verification', 'active' => 'seller.verification*', 'icon' => 'verification'],
