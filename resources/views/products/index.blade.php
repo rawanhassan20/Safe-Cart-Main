@@ -91,6 +91,6 @@
         @endforeach
     </section>
 
-    <div class="mt-4 d-flex justify-content-center">{{ $products->links() }}</div>
+    <div class="mt-4">{{ $products->links() }}</div>
 @endif
 @endsection

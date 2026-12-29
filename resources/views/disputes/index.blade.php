@@ -164,7 +164,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="mt-3 d-flex justify-content-center">{{ $disputes->links() }}</div>
+        <div class="mt-3">{{ $disputes->links() }}</div>
     @endif
 </section>
 
