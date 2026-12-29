@@ -45,10 +45,18 @@
                     @php
                         $hasImage = $product->image
                             && \Illuminate\Support\Facades\Storage::disk('public')->exists($product->image);
+                        // Explore Products display only: this existing sample product is
+                        // presented as Chocolate Gift (its image file was replaced in the
+                        // project files). The database record keeps its original name.
+                        $isChocolateGift = $product->image === 'products/cerave-hydrating-cleanser-sample.webp';
+                        $displayTitle = $isChocolateGift ? 'Chocolate Gift' : $product->title;
+                        $displayDescription = $isChocolateGift
+                            ? 'A sweet little gift made to express love, spread happiness, and make every moment more special.'
+                            : $product->description;
                     @endphp
                     @if ($hasImage)
                         <img class="card-img-top" style="height:200px;object-fit:contain;background:#fff"
-                             src="{{ asset('storage/' . ltrim($product->image, '/')) }}" alt="{{ $product->title }}">
+                             src="{{ asset('storage/' . ltrim($product->image, '/')) }}" alt="{{ $displayTitle }}">
                     @else
                         <div class="card-img-top d-flex flex-column align-items-center justify-content-center text-muted gap-1"
                              style="height:200px;background:var(--scb-sage-tint)">
@@ -59,8 +67,8 @@
                         </div>
                     @endif
                     <div class="card-body d-flex flex-column">
-                        <h5 class="card-title">{{ $product->title }}</h5>
-                        <p class="card-text text-muted">{{ Str::limit($product->description, 120) }}</p>
+                        <h5 class="card-title">{{ $displayTitle }}</h5>
+                        <p class="card-text text-muted">{{ Str::limit($displayDescription, 120) }}</p>
                         <p class="fw-bold mb-1">EGP {{ number_format($product->price, 2) }}</p>
                         <p class="small text-muted mb-3">Condition: {{ ucfirst($product->condition) }}</p>
 
